@@ -1,0 +1,36 @@
+# ======================================================
+#                UniRedeem Configuration (Velocity)
+# ======================================================
+
+# The name of this server instance (used for %server_name% placeholder)
+server-name: "VelocityProxy"
+
+# ======================================================
+# Database & Storage Options
+# ======================================================
+database:
+  # Choose storage type: SQLITE or MYSQL
+  type: "SQLITE"
+  
+  # MySQL / MariaDB details
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "uniredeem"
+    username: "root"
+    password: "yourpassword"
+    useSSL: false
+    
+    pool:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+# ======================================================
+# Embedded REST API HTTP Server Settings
+# ======================================================
+api:
+  enabled: true
+  port: 8082
+  secret-token: "change-me-secret-token"

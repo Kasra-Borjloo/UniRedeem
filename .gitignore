@@ -1,0 +1,36 @@
+# Target directory
+target/
+**/target/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+.baked/
+
+# Build system files
+.gradle/
+build/
+**/build/
+local.properties
+
+# Secrets
+credentials.yml
+api-key.txt
+*.db
+*.sqlite

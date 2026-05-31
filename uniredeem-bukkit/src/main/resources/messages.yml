@@ -1,0 +1,30 @@
+# ======================================================
+#                UniRedeem Messages Localization
+# ======================================================
+
+prefix: "&8[&bUniRedeem&8] "
+
+# User messages
+no-permission: "&cYou do not have permission to claim this code."
+code-not-found: "&cThe redeem code you entered is invalid."
+code-expired: "&cThis redeem code has expired."
+global-limit-reached: "&cThis redeem code has reached its maximum global uses limit."
+player-limit-reached: "&cYou have already redeemed this code the maximum number of times allowed."
+database-error: "&cAn error occurred while communicating with the database. Please contact an administrator."
+redeem-success: 
+  - "&e========================================="
+  - "&a&lRedeem Success!"
+  - "&7You have successfully claimed the code: &e%redeem_code%"
+  - "&7Remaining Uses: &e%code_remaining_uses%"
+  - "&e========================================="
+redeem-usage: "&cUsage: /redeem <code>"
+
+# Admin messages
+admin-usage: "&cUsage: /uniredeemadmin <generate|revoke|reload> [args]"
+code-generated: "&aCode &e%redeem_code% &agenerated successfully! Expiry: &e%code_expiry_date%&a."
+code-revoked: "&aCode &e%redeem_code% &ahas been revoked."
+reload-success: "&aPlugin configuration and database connection reloaded successfully!"
+player-only: "&cOnly players can execute this command!"
+code-already-exists: "&cThat code already exists in the database!"
+generation-failed: "&cFailed to generate redeem code. Check console for details."
+revocation-failed: "&cFailed to revoke code. Does it exist?"
