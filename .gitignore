@@ -36,3 +36,5 @@ api-key.txt
 *.sqlite
 .review-tools/
 .maven/
+
+.release-staging/

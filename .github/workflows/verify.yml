@@ -19,10 +19,14 @@ jobs:
           cache: maven
       - run: mvn -B -ntp clean verify
       - run: python3 scripts/check-artifact.py
+      - if: matrix.java == '17'
+        run: python3 scripts/package-source.py --output-dir uniredeem-universal/target
       - uses: actions/upload-artifact@v4
         with:
           name: uniredeem-java-${{ matrix.java }}
-          path: uniredeem-universal/target/uniredeem-universal-2.0.0.jar
+          path: |
+            uniredeem-universal/target/uniredeem-universal-2.0.0.jar
+            uniredeem-universal/target/uniredeem-2.0.0-source.zip
   mysql:
     runs-on: ubuntu-24.04
     services:
@@ -46,3 +50,17 @@ jobs:
           cache: maven
       - run: mvn -B -ntp -Duniredeem.mysqlTests=true clean verify
       - run: python3 scripts/check-artifact.py
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan commit history
+        run: >-
+          docker run --rm -v "$PWD:/repo"
+          -e GIT_CONFIG_COUNT=1
+          -e GIT_CONFIG_KEY_0=safe.directory
+          -e GIT_CONFIG_VALUE_0=/repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1
+          git /repo --redact --config /repo/.gitleaks.toml --log-opts=--all

@@ -16,6 +16,9 @@ with zipfile.ZipFile(jar) as archive:
     assert "folia-supported: true" in archive.read("plugin.yml").decode()
     for platform, main in (("bukkit", "Bukkit"), ("bungee", "Bungee"), ("velocity", "Velocity")):
         assert f"com/uniredeem/{platform}/{main}UniRedeem.class" in names
+    for notice in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/dependencies.json", "licenses/mysql-connector-j-LICENSE"):
+        assert "META-INF/uniredeem/" + notice in names, f"Missing legal notice: {notice}"
+    assert b"GNU GENERAL PUBLIC LICENSE" in archive.read("META-INF/uniredeem/LICENSE")
     actions = archive.read("com/uniredeem/common/command/AdminActions.class")
     assert b"describe" in actions and b"campaign" in actions, "Stale shaded classes"
     assert "com/google/gson/Gson.class" not in names, "Gson must be relocated"

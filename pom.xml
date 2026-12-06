@@ -12,6 +12,21 @@
     <name>UniRedeemParent</name>
     <description>Parent POM for UniRedeem multi-platform plugin</description>
 
+    <url>https://github.com/Kasra-Borjloo/UniRedeem</url>
+    <licenses>
+        <license>
+            <name>GNU General Public License v3.0 only</name>
+            <url>https://www.gnu.org/licenses/gpl-3.0.html</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <scm>
+        <connection>scm:git:https://github.com/Kasra-Borjloo/UniRedeem.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/Kasra-Borjloo/UniRedeem.git</developerConnection>
+        <url>https://github.com/Kasra-Borjloo/UniRedeem</url>
+        <tag>HEAD</tag>
+    </scm>
+
     <modules>
         <module>uniredeem-common</module>
         <module>uniredeem-bukkit</module>

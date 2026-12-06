@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a practical improvement that keeps the plugin simple.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed player or administrator flow
+      description: Explain the simplest useful workflow and any alternatives.
+    validations:
+      required: true

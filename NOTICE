@@ -1,0 +1,11 @@
+UniRedeem
+Copyright (c) 2026 UniRedeem contributors
+Maintained by the Univolve team.
+
+UniRedeem's own source code is licensed under GNU GPL version 3 only
+(SPDX-License-Identifier: GPL-3.0-only). See LICENSE.
+
+This distribution includes independently licensed third-party components.
+See THIRD_PARTY_NOTICES.md and licenses/ for their terms and notices.
+
+This software is provided without warranty, as described in its licenses.

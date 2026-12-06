@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible UniRedeem problem.
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Security vulnerability? Use the private Security reporting link instead. Remove credentials and private player data from logs."
+  - type: input
+    id: version
+    attributes:
+      label: UniRedeem version
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Server software, Minecraft version, Java version and storage type
+      placeholder: Paper 26.3, Java 25, SQLite
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal configuration or command example with secrets removed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant redacted logs
+      render: text

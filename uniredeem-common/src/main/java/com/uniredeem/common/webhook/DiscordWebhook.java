@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (c) 2026 UniRedeem contributors
+
 package com.uniredeem.common.webhook;
 
 import com.google.gson.JsonArray;

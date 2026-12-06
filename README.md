@@ -1,5 +1,7 @@
 # UniRedeem 2
 
+Open source under [GPL-3.0-only](LICENSE). [Report a bug](https://github.com/Kasra-Borjloo/UniRedeem/issues) · [Contribute](CONTRIBUTING.md) · [Security policy](SECURITY.md).
+
 Redeem codes for Minecraft servers and networks. One universal JAR for Bukkit/Paper, Folia, BungeeCord and Velocity.
 
 ## Start here
@@ -75,3 +77,9 @@ See [validation and compatibility](docs/VALIDATION.md) for what has actually bee
 - [Building and validation](docs/VALIDATION.md)
 
 Developed by the Univolve team. [Modrinth project](https://modrinth.com/plugin/uniredeem).
+
+## License and source
+
+UniRedeem's own source is licensed under GNU GPL version 3 only (`GPL-3.0-only`). See [LICENSE](LICENSE). Bundled dependencies retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+Release downloads provide a matching source archive, including build scripts and the exact source JARs of the bundled libraries. The canonical repository is [Kasra-Borjloo/UniRedeem](https://github.com/Kasra-Borjloo/UniRedeem).

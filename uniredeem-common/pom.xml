@@ -36,4 +36,18 @@
             <artifactId>gson</artifactId>
         </dependency>
     </dependencies>
+    <build>
+        <resources>
+            <resource><directory>src/main/resources</directory></resource>
+            <resource>
+                <directory>${maven.multiModuleProjectDirectory}</directory>
+                <targetPath>META-INF/uniredeem</targetPath>
+                <includes><include>LICENSE</include><include>NOTICE</include><include>THIRD_PARTY_NOTICES.md</include></includes>
+            </resource>
+            <resource>
+                <directory>${maven.multiModuleProjectDirectory}/licenses</directory>
+                <targetPath>META-INF/uniredeem/licenses</targetPath>
+            </resource>
+        </resources>
+    </build>
 </project>

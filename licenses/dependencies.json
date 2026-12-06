@@ -1,0 +1,74 @@
+[
+  {
+    "name": "HikariCP",
+    "coordinates": "com.zaxxer:HikariCP:4.0.3",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/brettwooldridge/HikariCP",
+    "source_url": "https://repo.maven.apache.org/maven2/com/zaxxer/HikariCP/4.0.3/HikariCP-4.0.3-sources.jar",
+    "source_file": "HikariCP-4.0.3-sources.jar",
+    "source_sha512": "f5192e38b704b0fc17059c1510a24453528f276da039f2b9d8facd6c0bc3b1ba19f1d3a62cc2665f14d897424307dda949257662dd4bacc07aefad091ca48b69"
+  },
+  {
+    "name": "SQLite JDBC",
+    "coordinates": "org.xerial:sqlite-jdbc:3.54.1.0",
+    "license": "Apache-2.0 AND BSD-2-Clause; SQLite core public domain",
+    "homepage": "https://github.com/xerial/sqlite-jdbc",
+    "source_url": "https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0-sources.jar",
+    "source_file": "sqlite-jdbc-3.54.1.0-sources.jar",
+    "source_sha512": "e16b0c2c5089e522168f25f281a76137145d62aa7f96002edcfece38d2f3b3adaeb551aa35e0da1970f9e5f3fa178e6270520082877837d54ce02a11a8f2b80b"
+  },
+  {
+    "name": "MySQL Connector/J",
+    "coordinates": "com.mysql:mysql-connector-j:8.4.0",
+    "license": "GPL-2.0-only WITH Universal-FOSS-exception-1.0",
+    "homepage": "https://github.com/mysql/mysql-connector-j",
+    "source_url": "https://repo.maven.apache.org/maven2/com/mysql/mysql-connector-j/8.4.0/mysql-connector-j-8.4.0-sources.jar",
+    "source_file": "mysql-connector-j-8.4.0-sources.jar",
+    "source_sha512": "154583b53c3325ab176ec59d608a4fd756b9bb6ec897d5bb1f6b78c99ef137459cc6756b02f04dfddb19783cb271da985a76da67f71da6ce085701ec1b892e7a"
+  },
+  {
+    "name": "Gson",
+    "coordinates": "com.google.code.gson:gson:2.15.0",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/google/gson",
+    "source_url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.15.0/gson-2.15.0-sources.jar",
+    "source_file": "gson-2.15.0-sources.jar",
+    "source_sha512": "142bcf681fdb8485fb1353d46e7324ea800256c8083259b7996460c3a20c5a193a258d3a843fc7d4a5a11502f93d71c97c229c3832c626ae2e365a47c2c24744"
+  },
+  {
+    "name": "SLF4J API",
+    "coordinates": "org.slf4j:slf4j-api:2.0.17",
+    "license": "MIT",
+    "homepage": "https://www.slf4j.org",
+    "source_url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17-sources.jar",
+    "source_file": "slf4j-api-2.0.17-sources.jar",
+    "source_sha512": "1f5468a2589d5343092a373a84cb6d4964d2367d8dbafae2a7d9283f04ca3745f2eab463374cd538710a7e8a5f5919983faba5d51b31fbea3f17a38c5392913b"
+  },
+  {
+    "name": "SnakeYAML",
+    "coordinates": "org.yaml:snakeyaml:2.7",
+    "license": "Apache-2.0",
+    "homepage": "https://bitbucket.org/snakeyaml/snakeyaml",
+    "source_url": "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.7/snakeyaml-2.7-sources.jar",
+    "source_file": "snakeyaml-2.7-sources.jar",
+    "source_sha512": "f420d970aa35b6227f9d264892582cafb85cb22a99f8f225f4ab68fd46160b44ce608fbe3070b5c6f78d5fc1d264a4aa286c999a34d908bd61fd2d00bc05df67"
+  },
+  {
+    "name": "Protocol Buffers Java",
+    "coordinates": "com.google.protobuf:protobuf-java:3.25.1",
+    "license": "BSD-3-Clause",
+    "homepage": "https://github.com/protocolbuffers/protobuf",
+    "source_url": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.1/protobuf-java-3.25.1-sources.jar",
+    "source_file": "protobuf-java-3.25.1-sources.jar",
+    "source_sha512": "45494e8ab0fc762edc11cb3f0a80f56ab19f2a0bb5bd54768d196c5581bcca1363f5b3ab89b86b6b869aa0e5e090ae5918d92397049c383c1d8082d7304e4d89"
+  },
+  {
+    "name": "Error Prone Annotations",
+    "coordinates": "com.google.errorprone:error_prone_annotations:2.50.0",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/google/error-prone",
+    "source_url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0-sources.jar",
+    "source_file": "error_prone_annotations-2.50.0-sources.jar",
+    "source_sha512": "393f685d2d5a43e868cbc929839411316264f601c35be17be236cad230cf6b14239e9fb828927680e91d253230b3de849fbd4f4ac3a4bfb9e8659543ff87cfc3"
+  }
+]

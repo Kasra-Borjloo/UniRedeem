@@ -1,0 +1,10 @@
+title = "UniRedeem secret scanning"
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public, deterministic loopback-only integration-test credential"
+condition = "AND"
+paths = ['''uniredeem-common/src/test/java/com/uniredeem/common/CoreIntegrationTest\.java$''']
+regexTarget = "secret"
+regexes = ['''^0123456789abcdef0123456789abcdef$''']

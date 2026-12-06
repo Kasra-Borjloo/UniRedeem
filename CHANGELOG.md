@@ -3,6 +3,7 @@
 ## 2.0.0
 
 ### Added
+- GPL-3.0-only open-source licensing, contribution/security policies, preserved third-party notices and corresponding source archives.
 - Simple paginated admin menu with filtering, details, pause/resume, expiry extension and revoke confirmation.
 - Campaign grouping, reward templates, personal codes, scheduled starts, server restrictions and restriction-preserving cloning.
 - Player reward previews, claim history, a persistent per-instance reward inbox and optional daily rewards with streaks.

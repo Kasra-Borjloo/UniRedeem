@@ -42,3 +42,9 @@ These are functional smoke/integration checks, not a long-running production-net
 GitHub's original snapshot was 1.0.1-SNAPSHOT while Modrinth had published 1.1.0 (`jMnua0pb`). Missing application classes were recovered from that published, SHA-512-verified JAR using CFR 0.152, then rebuilt against the original source. Database transaction recovery was checked against the bytecode and the original DAO. The restored baseline and version 2 changes are separate commits. Decompiled third-party libraries are not included in source.
 
 Dependency versions are pinned. The Bukkit/Spigot and Velocity APIs remain compatibility baselines; loading and actual behaviour on the newer runtimes above were checked separately.
+
+## Open-source release checks
+
+The project uses GPL-3.0-only for its own source. `scripts/check-artifact.py` verifies that the packaged binary contains the project license and third-party notices. `scripts/package-source.py` packages the exact committed source plus the bundled libraries' corresponding source JARs.
+
+Gitleaks scans commit history in CI. The sole allowlist is scoped to the deterministic public integration-test token in its test file. Existing history and previously published Actions logs were checked in preparation for public release; the scanner reported no real credential findings.
