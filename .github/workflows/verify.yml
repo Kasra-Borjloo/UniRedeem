@@ -1,0 +1,48 @@
+name: Verify UniRedeem
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        java: ['17', '25']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - run: mvn -B -ntp clean verify
+      - run: python3 scripts/check-artifact.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uniredeem-java-${{ matrix.java }}
+          path: uniredeem-universal/target/uniredeem-universal-2.0.0.jar
+  mysql:
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: uniredeem-test-only
+        ports:
+          - 33079:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - run: mvn -B -ntp -Duniredeem.mysqlTests=true clean verify
+      - run: python3 scripts/check-artifact.py

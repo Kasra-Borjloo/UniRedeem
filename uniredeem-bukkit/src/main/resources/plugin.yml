@@ -13,3 +13,12 @@ commands:
     permission: uniredeem.admin
     usage: /uniredeemadmin
 softdepend: [PlaceholderAPI]
+
+folia-supported: true
+permissions:
+  uniredeem.admin:
+    default: op
+    children:
+      uniredeem.update: true
+  uniredeem.update:
+    default: op

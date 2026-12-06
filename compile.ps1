@@ -1,57 +1,27 @@
-# UniRedeem Compilation Helper Script
-$ErrorActionPreference = "Stop"
-
-# Override JAVA_HOME to point to JDK instead of JRE if needed
-if (Test-Path "C:\Program Files\Zulu\zulu-25") {
-    $env:JAVA_HOME = "C:\Program Files\Zulu\zulu-25"
-    Write-Host "Set JAVA_HOME to Zulu 25 JDK: $env:JAVA_HOME" -ForegroundColor Green
-} elseif (Test-Path "C:\Program Files\Eclipse Adoptium\jdk-21.0.9.10-hotspot") {
-    $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.9.10-hotspot"
-    Write-Host "Set JAVA_HOME to Adoptium 21 JDK: $env:JAVA_HOME" -ForegroundColor Green
-} else {
-    Write-Host "No specific JDK path matched; using current environment JAVA_HOME: $env:JAVA_HOME" -ForegroundColor Yellow
-}
-
-$MavenVersion = "3.9.6"
-$MavenDir = Join-Path $PSScriptRoot ".maven"
-$MavenBin = Join-Path $MavenDir "apache-maven-$MavenVersion\bin\mvn.cmd"
-
-# 1. Download Maven if not present
-if (-not (Test-Path $MavenBin)) {
-    Write-Host "Maven not found locally. Downloading Apache Maven $MavenVersion..." -ForegroundColor Cyan
-    $Url = "https://archive.apache.org/dist/maven/maven-3/$MavenVersion/binaries/apache-maven-$MavenVersion-bin.zip"
-    $ZipPath = Join-Path $PSScriptRoot "maven.zip"
-    
-    if (Test-Path $MavenDir) {
-        Remove-Item $MavenDir -Recurse -Force
+# Run from the repository root. Uses JAVA_HOME or the Java available on PATH.
+$ErrorActionPreference = 'Stop'
+$taskRoot = $PSScriptRoot
+$taskMaven = Get-Command mvn.cmd -ErrorAction SilentlyContinue
+if ($taskMaven) { $taskMavenBin = $taskMaven.Source }
+else {
+    $taskVersion = '3.9.9'
+    $taskDir = Join-Path $taskRoot '.maven'
+    $taskMavenBin = Join-Path $taskDir "apache-maven-$taskVersion/bin/mvn.cmd"
+    if (-not (Test-Path -LiteralPath $taskMavenBin)) {
+        New-Item -ItemType Directory -Force -Path $taskDir | Out-Null
+        $taskUrl = "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$taskVersion/apache-maven-$taskVersion-bin.zip"
+        $taskZip = Join-Path $taskDir 'maven.zip'
+        Invoke-WebRequest -Uri $taskUrl -OutFile $taskZip
+        $taskChecksumFile = Join-Path $taskDir 'maven.sha512'
+        Invoke-WebRequest -Uri ($taskUrl + '.sha512') -OutFile $taskChecksumFile
+        $taskChecksum = (Get-Content -LiteralPath $taskChecksumFile -Raw).Trim().Split(' ')[0]
+        if ((Get-FileHash -LiteralPath $taskZip -Algorithm SHA512).Hash -ine $taskChecksum) { throw 'Maven checksum mismatch' }
+        Expand-Archive -LiteralPath $taskZip -DestinationPath $taskDir -Force
     }
-    
-    # Download
-    Invoke-WebRequest -Uri $Url -OutFile $ZipPath
-    
-    # Extract
-    Write-Host "Extracting Maven..." -ForegroundColor Cyan
-    Expand-Archive -Path $ZipPath -DestinationPath $MavenDir
-    Remove-Item $ZipPath
-    Write-Host "Maven set up successfully at $MavenBin" -ForegroundColor Green
-} else {
-    Write-Host "Using existing local Maven installation at $MavenBin" -ForegroundColor Green
 }
-
-# 2. Verify JDK
+Push-Location $taskRoot
 try {
-    $JavacVer = & javac -version 2>&1
-    Write-Host "Found JDK compiler: $JavacVer" -ForegroundColor Green
-} catch {
-    Write-Error "JDK is not installed or 'javac' is not on the system path. Please install JDK 17+ before compiling."
-}
-
-# 3. Run Build
-Write-Host "Starting build process..." -ForegroundColor Cyan
-& $MavenBin clean package
-
-Write-Host "=========================================" -ForegroundColor Green
-Write-Host "Build Completed Successfully!" -ForegroundColor Green
-Write-Host "The Universal Jar is located at:" -ForegroundColor Cyan
-Write-Host "  uniredeem-universal\target\uniredeem-universal-1.0.1-SNAPSHOT.jar" -ForegroundColor Yellow
-Write-Host "=========================================" -ForegroundColor Green
+    & $taskMavenBin clean verify
+    if ($LASTEXITCODE -ne 0) { throw 'Build or tests failed' }
+    Write-Host 'Verified: uniredeem-universal/target/uniredeem-universal-2.0.0.jar'
+} finally { Pop-Location }

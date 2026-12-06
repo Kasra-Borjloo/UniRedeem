@@ -1,46 +1,47 @@
-# ======================================================
-#             UniRedeem Universal Configuration
-# ======================================================
-
-# The name of this server/proxy instance (used for %server_name% placeholder)
+# UniRedeem 2: install the JAR, restart, then /uniredeemadmin gui (Bukkit/Paper).
+# Existing configuration files are never replaced during upgrades.
 server-name: "UniRedeemNetwork"
-
-# ======================================================
-# Database & Storage Options
-# ======================================================
 database:
-  # Choose storage type: SQLITE or MYSQL
-  # SQLITE is local and requires zero setup.
-  # MYSQL is recommended for sync across multiple Bukkit/Proxy instances.
   type: "SQLITE"
-  
-  # MySQL / MariaDB details (only used if type is MYSQL)
   mysql:
     host: "localhost"
     port: 3306
     database: "uniredeem"
     username: "root"
-    password: "yourpassword"
+    password: ""
     useSSL: false
-    
-    # HikariCP Connection Pool Settings
     pool:
       maximum-pool-size: 10
-      connection-timeout: 30000 # milliseconds
-      idle-timeout: 600000      # milliseconds
-      max-lifetime: 1800000      # milliseconds
-
-# ======================================================
-# Embedded REST API HTTP Server Settings
-# ======================================================
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+# Optional website/bot API. Use a unique random token with at least 32 characters.
 api:
-  # Set to true to start the built-in HTTP REST API Server
-  enabled: true
-  
-  # The port on which the web server will listen
-  # (Make sure to change if running multiple instances on same machine!)
+  enabled: false
+  bind: "127.0.0.1"
   port: 8080
-  
-  # The Bearer authentication secret token required to interact with the API.
-  # Clients must include the header: "Authorization: Bearer <secret-token>"
-  secret-token: "change-me-secret-token"
+  secret-token: ""
+general:
+  cooldown-seconds: 3
+anti-alt:
+  check-ip: false
+updates:
+  check: true
+  interval-seconds: 21600
+# Optional daily rewards. Days reset at 00:00 UTC.
+daily:
+  enabled: false
+  commands:
+    - "[CONSOLE] give %player_name% diamond 1"
+sounds:
+  enabled: true
+  success: "ENTITY_PLAYER_LEVELUP"
+  failure: "ENTITY_VILLAGER_NO"
+visuals:
+  title-enabled: true
+discord-webhook:
+  enabled: false
+  url: ""
+  bot-name: "UniRedeem"
+  avatar-url: ""
+  log-ip: false

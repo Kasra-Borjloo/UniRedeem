@@ -1,36 +1,47 @@
-# ======================================================
-#                UniRedeem Configuration (Bungee)
-# ======================================================
-
-# The name of this server instance (used for %server_name% placeholder)
-server-name: "BungeeProxy"
-
-# ======================================================
-# Database & Storage Options
-# ======================================================
+# UniRedeem 2: install the JAR, restart, then /uniredeemadmin gui (Bukkit/Paper).
+# Existing configuration files are never replaced during upgrades.
+server-name: "UniRedeemNetwork"
 database:
-  # Choose storage type: SQLITE or MYSQL
   type: "SQLITE"
-  
-  # MySQL / MariaDB details
   mysql:
     host: "localhost"
     port: 3306
     database: "uniredeem"
     username: "root"
-    password: "yourpassword"
+    password: ""
     useSSL: false
-    
     pool:
       maximum-pool-size: 10
       connection-timeout: 30000
       idle-timeout: 600000
       max-lifetime: 1800000
-
-# ======================================================
-# Embedded REST API HTTP Server Settings
-# ======================================================
+# Optional website/bot API. Use a unique random token with at least 32 characters.
 api:
+  enabled: false
+  bind: "127.0.0.1"
+  port: 8080
+  secret-token: ""
+general:
+  cooldown-seconds: 3
+anti-alt:
+  check-ip: false
+updates:
+  check: true
+  interval-seconds: 21600
+# Optional daily rewards. Days reset at 00:00 UTC.
+daily:
+  enabled: false
+  commands:
+    - "[CONSOLE] give %player_name% diamond 1"
+sounds:
   enabled: true
-  port: 8081
-  secret-token: "change-me-secret-token"
+  success: "ENTITY_PLAYER_LEVELUP"
+  failure: "ENTITY_VILLAGER_NO"
+visuals:
+  title-enabled: true
+discord-webhook:
+  enabled: false
+  url: ""
+  bot-name: "UniRedeem"
+  avatar-url: ""
+  log-ip: false

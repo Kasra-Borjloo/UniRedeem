@@ -1,77 +1,77 @@
-# 🌌 UniRedeem
-> The Ultimate Universal Redeem Code Plugin for Minecraft networks.
-> Developed with ❤️ by the **Univolve team**.
+# UniRedeem 2
 
-**UniRedeem** is a modern, high-performance, multi-platform redeem code solution. It is built from the ground up to support Spigot/Paper, BungeeCord, and Velocity networks concurrently using a single **Universal Jar**.
+Redeem codes for Minecraft servers and networks. One universal JAR for Bukkit/Paper, Folia, BungeeCord and Velocity.
 
----
+## Start here
 
-## ✨ Features
+1. Stop the server and put **one** `uniredeem-universal-2.0.0.jar` in `plugins/`.
+2. Keep the existing `plugins/UniRedeem/` folder, database, config and messages.
+3. Start the server. Existing 1.0.x and 1.1.0 databases are backed up and migrated automatically.
+4. On Bukkit/Paper, run `/uniredeemadmin` to open the management menu. Players keep using `/redeem <code>`.
 
-*   **⚡ Multi-Platform (Universal Jar):** Single `.jar` file that runs seamlessly on Spigot, Paper, Purpur, BungeeCord, and Velocity.
-*   **💾 Dual-Storage Engine:** SQLite (local zero-setup) and MySQL/MariaDB (network synchronization) powered by high-performance **HikariCP** connection pooling.
-*   **🔑 Limitation & Expiry System:**
-    *   **Max Global Uses:** Limit how many times a code can be claimed globally.
-    *   **Max Uses Per Player:** Restrict claims per user (e.g. one-time use codes).
-    *   **Expiration (Time-Limits):** Expiry dates or countdown durations from code generation.
-    *   **Permission Node Requirement:** Require players to hold specific permissions to claim a code.
-*   **⚙️ Multicontext Command Rewards:**
-    *   `[CONSOLE]` - Executed by console on the local server.
-    *   `[PLAYER]` - Executed by the player redeeming the code.
-    *   `[PROXY]` - Forwarded via Plugin Messaging and executed on the Proxy console (BungeeCord/Velocity).
-*   **🌐 Embedded HTTP REST API Server:** Connect your website, Discord bot, or store portal using a secure Bearer token JSON API.
-*   **🧩 Extensive Placeholders:** Supports local placeholders and registers natively with **PlaceholderAPI** (on Bukkit/Paper).
+No database setup is needed: SQLite is the default. Daily rewards, IP restrictions, Discord webhooks and the HTTP API are optional and disabled by default.
 
----
+A quick example:
 
-## 🛠️ Commands & Permissions
-
-| Command | Description | Permission | Platform |
-| :--- | :--- | :--- | :--- |
-| `/redeem <code>` | Redeem a code and claim rewards. | *None (default)* | Bukkit, Bungee, Velocity |
-| `/uniredeemadmin generate <args>` | Generate a custom redeem code. | `uniredeem.admin` | Bukkit, Bungee, Velocity |
-| `/uniredeemadmin revoke <code>` | Deletes/revokes a redeem code. | `uniredeem.admin` | Bukkit, Bungee, Velocity |
-| `/uniredeemadmin reload` | Reloads plugin configs and database. | `uniredeem.admin` | Bukkit, Bungee, Velocity |
-
-### Generation Example:
-```bash
-/uniredeemadmin generate VIP 50 1 86400 VIP_PERMISSION [CONSOLE] lp user %player_name% parent add vip; [CONSOLE] msg %player_name% Enjoy VIP!
+```text
+/uniredeemadmin generate WELCOME 100 1 86400 none [CONSOLE] give %player_name% diamond 5
+/uniredeemadmin describe WELCOME Five diamonds
+/redeem preview WELCOME
+/redeem WELCOME
 ```
-*(Generates code `VIP` with 50 global uses, max 1 use per player, 24-hour expiry, requiring permission `VIP_PERMISSION`, executing console commands separated by `;`)*
 
----
+Admins need `uniredeem.admin`. `uniredeem.update` controls update notifications; Bukkit operators receive both by default.
 
-## 🌐 Embedded REST API
+## What version 2 adds
 
-Boots an embedded JSON web server on the port defined in `config.yml`. Secured using Bearer Token authorization header: `Authorization: Bearer <secret-token>`
+- A paginated, searchable management menu with code details, pause/resume, expiry extension and revoke confirmation.
+- Optional campaigns to group and pause/resume related codes.
+- Reusable reward templates, restricted-code cloning, personal UUID codes, scheduled starts and server restrictions.
+- A durable reward inbox, claim history and optional daily rewards with UTC daily streaks.
+- Safe insert-only code generation and transactional global, player and IP limits across network instances.
+- Reward previews that describe rewards without exposing console commands.
+- Statistics, CSV code exports, backups and a diagnostics command.
+- Modrinth update detection, clickable admin notifications, checksum verification and staged installation.
+- The existing REST endpoints plus v2 statistics, history, inbox, templates and pause/resume endpoints.
 
-### Endpoints
-*   `POST /api/generate` - Generate code.
-    ```json
-    {
-      "code": "SUMMER2026",
-      "maxGlobalUses": 100,
-      "maxUsesPerPlayer": 1,
-      "durationSeconds": 604800,
-      "permission": "uniredeem.claim",
-      "commands": ["[CONSOLE] give %player_name% gold_ingot 10"]
-    }
-    ```
-*   `GET /api/status/{code}` - Retrieve code validity, remaining uses, and expiry details.
-*   `DELETE /api/revoke/{code}` - Manually revoke a code.
+All 1.1.0 features have been restored to source: batch generation, tab completion, Discord webhooks, IP limits, sounds and titles.
 
----
+## Updates
 
-## 🧩 Placeholders
+The plugin checks compatible **stable** releases on Modrinth. An authorised admin can click the chat notification or use:
 
-Use these variables in commands, messages, or through **PlaceholderAPI** integration:
+```text
+/uniredeemadmin update check
+/uniredeemadmin update install
+```
 
-*   **Player Related:** `%player_name%`, `%player_uuid%`, `%player_ip%`, `%player_ping%`
-*   **Code Related:** `%redeem_code%`, `%code_remaining_uses%`, `%code_max_uses%`, `%code_expiry_date%`
-*   **Server Related:** `%server_time%`, `%server_date%`, `%server_name%`
+Files are downloaded only from this project's Modrinth CDN path, checked against SHA-512 and staged after backing up the plugin and database. The running plugin is never hot-swapped.
 
+**Bukkit/Paper/Folia:** restart normally; the server's update directory applies the staged JAR.
 
----
+**BungeeCord/Velocity:** use the supplied [PowerShell](scripts/start-uniredeem.ps1) or [shell](scripts/start-uniredeem.sh) launcher from the server directory. It applies the verified pending file before starting Java. Set this up once; subsequent updates are staged from chat. Other hosting launchers require replacing the JAR while the proxy is stopped.
 
-## 🌟 Support & Dev Credits
-UniRedeem is maintained and developed by the **Univolve team**. Please check our channels for updates, contributions, and bug reports.
+## Player commands
+
+| Command | Purpose |
+| --- | --- |
+| `/redeem <code>` | Claim a code |
+| `/redeem preview <code>` | See a description and availability without consuming it |
+| `/redeem inbox` | Check and deliver waiting rewards on this server |
+| `/redeem history` | See recent claims |
+| `/redeem daily` | Claim the optional daily reward |
+
+## Compatibility
+
+The Bukkit adapter retains the 1.13 API baseline and uses Folia owning schedulers when present. Newer server releases use their required Java runtime; Paper 26.x and current Velocity require Java 25. Universal builds use JDK 17+; a newer server can run the lower-bytecode plugin.
+
+See [validation and compatibility](docs/VALIDATION.md) for what has actually been exercised. API compatibility is not a claim that every historical Minecraft/server/JVM combination has been tested.
+
+## Documentation
+
+- [Optional administration, campaigns and templates](docs/COMMANDS.md)
+- [Upgrade and recovery](docs/UPGRADING.md)
+- [HTTP API](docs/API.md)
+- [Building and validation](docs/VALIDATION.md)
+
+Developed by the Univolve team. [Modrinth project](https://modrinth.com/plugin/uniredeem).

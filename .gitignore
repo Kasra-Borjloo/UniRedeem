@@ -34,3 +34,5 @@ credentials.yml
 api-key.txt
 *.db
 *.sqlite
+.review-tools/
+.maven/
