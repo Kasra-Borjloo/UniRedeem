@@ -35,7 +35,7 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
-@Plugin(id = "uniredeem", name = "UniRedeem", version = "1.0.1-SNAPSHOT",
+@Plugin(id = "uniredeem", name = "UniRedeem", version = "1.1.0",
         description = "Universal Minecraft Redeem Code Plugin", authors = {"Antigravity"})
 public class VelocityUniRedeem implements UniRedeemPlugin {
 

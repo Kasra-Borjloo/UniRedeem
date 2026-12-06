@@ -8,5 +8,9 @@ public enum RedemptionResult {
     PLAYER_LIMIT_REACHED,
     NO_PERMISSION,
     DATABASE_ERROR,
-    PLAYER_OFFLINE
+    PLAYER_OFFLINE,
+    COOLDOWN_ACTIVE,
+    IP_LIMIT_REACHED;
+
 }
+

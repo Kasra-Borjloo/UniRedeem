@@ -4,109 +4,152 @@ import com.uniredeem.bukkit.BukkitUniRedeem;
 import com.uniredeem.common.manager.RedemptionResult;
 import com.uniredeem.common.model.RedeemCode;
 import com.uniredeem.common.placeholder.PlaceholderParser;
+import java.util.List;
+import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import java.util.List;
-
-public class BukkitRedeemCommand implements CommandExecutor {
+public class BukkitRedeemCommand
+implements CommandExecutor {
     private final BukkitUniRedeem plugin;
 
     public BukkitRedeemCommand(BukkitUniRedeem plugin) {
         this.plugin = plugin;
     }
 
-    @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
-            sender.sendMessage(plugin.colorize(plugin.getMessage("prefix", "") + plugin.getMessage("player-only", "&cOnly players can run this command!")));
+            sender.sendMessage(this.plugin.colorize(this.plugin.getMessage("prefix", "") + this.plugin.getMessage("player-only", "&cOnly players can run this command!")));
             return true;
         }
-
-        Player player = (Player) sender;
-
+        Player player = (Player)sender;
         if (args.length == 0) {
-            player.sendMessage(plugin.colorize(plugin.getMessage("prefix", "") + plugin.getMessage("redeem-usage", "&cUsage: /redeem <code>")));
+            player.sendMessage(this.plugin.colorize(this.plugin.getMessage("prefix", "") + this.plugin.getMessage("redeem-usage", "&cUsage: /redeem <code>")));
             return true;
         }
-
         String sub = args[0].trim();
         String lowerSub = sub.toLowerCase();
-
         if (lowerSub.equals("help")) {
-            player.sendMessage(plugin.colorize("&e&l=== UniRedeem Player Help ==="));
-            player.sendMessage(plugin.colorize("&b/redeem <code> &7- Claim a redeem code."));
-            player.sendMessage(plugin.colorize("&b/redeem help &7- Show this help menu."));
+            player.sendMessage(this.plugin.colorize("&e&l=== UniRedeem Player Help ==="));
+            player.sendMessage(this.plugin.colorize("&b/redeem <code> &7- Claim a redeem code."));
+            player.sendMessage(this.plugin.colorize("&b/redeem help &7- Show this help menu."));
             if (player.hasPermission("uniredeem.admin")) {
-                player.sendMessage(plugin.colorize("&c/redeem reload &7- Reload plugin configurations (Admin)."));
+                player.sendMessage(this.plugin.colorize("&c/redeem reload &7- Reload plugin configurations (Admin)."));
             }
             return true;
         }
-
         if (lowerSub.equals("reload")) {
             if (!player.hasPermission("uniredeem.admin")) {
-                // If they lack permission, treat 'reload' as a potential code
-                redeemCodeAsync(player, sub);
+                this.redeemCodeAsync(player, sub);
                 return true;
             }
-
-            plugin.runTaskAsync(() -> {
+            this.plugin.runTaskAsync(() -> {
                 try {
-                    plugin.loadConfigs();
-                    plugin.getDatabaseManager().close();
-                    plugin.getDatabaseManager().init();
-                    String prefix = plugin.colorize(plugin.getMessage("prefix", ""));
-                    player.sendMessage(prefix + plugin.colorize(plugin.getMessage("reload-success", "&aPlugin configuration and database connection reloaded successfully!")));
-                } catch (Exception e) {
-                    player.sendMessage(plugin.colorize("&cError reloading plugin: " + e.getMessage()));
+                    this.plugin.loadConfigs();
+                    this.plugin.getDatabaseManager().close();
+                    this.plugin.getDatabaseManager().init();
+                    String prefix = this.plugin.colorize(this.plugin.getMessage("prefix", ""));
+                    player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("reload-success", "&aPlugin configuration and database connection reloaded successfully!")));
+                }
+                catch (Exception e) {
+                    player.sendMessage(this.plugin.colorize("&cError reloading plugin: " + e.getMessage()));
                 }
             });
             return true;
         }
-
-        redeemCodeAsync(player, sub);
+        this.redeemCodeAsync(player, sub);
         return true;
     }
 
     private void redeemCodeAsync(Player player, String codeVal) {
-        // Process redemption asynchronously
-        plugin.runTaskAsync(() -> {
-            // Get code first for placeholder parsing if success (or retrieve later)
-            RedeemCode code = plugin.getDatabaseManager().getRedeemCode(codeVal);
-            RedemptionResult result = plugin.getRedeemManager().redeemCode(player.getUniqueId(), codeVal);
-
-            plugin.runTaskSync(() -> {
-                String prefix = plugin.colorize(plugin.getMessage("prefix", ""));
+        this.plugin.runTaskAsync(() -> {
+            RedeemCode code = this.plugin.getDatabaseManager().getRedeemCode(codeVal);
+            RedemptionResult result = this.plugin.getRedeemManager().redeemCode(player.getUniqueId(), codeVal);
+            this.plugin.runTaskSync(() -> {
+                String prefix = this.plugin.colorize(this.plugin.getMessage("prefix", ""));
+                boolean soundsEnabled = this.plugin.getConfigBoolean("sounds.enabled", true);
                 switch (result) {
-                    case SUCCESS:
-                        List<String> successLines = plugin.getMessageList("redeem-success");
+                    case SUCCESS: {
+                        List<String> successLines = this.plugin.getMessageList("redeem-success");
                         for (String line : successLines) {
-                            String parsed = PlaceholderParser.parse(line, plugin, player.getUniqueId(), code);
-                            player.sendMessage(plugin.colorize(parsed));
+                            String parsed = PlaceholderParser.parse(line, this.plugin, player.getUniqueId(), code);
+                            player.sendMessage(this.plugin.colorize(parsed));
                         }
+                        if (soundsEnabled) {
+                            String soundName = this.plugin.getConfigString("sounds.success", "ENTITY_PLAYER_LEVELUP");
+                            try {
+                                player.playSound(player.getLocation(), Sound.valueOf((String)soundName), 1.0f, 1.0f);
+                            }
+                            catch (Exception line) {
+                                // empty catch block
+                            }
+                        }
+                        if (!this.plugin.getConfigBoolean("visuals.title-enabled", true)) break;
+                        String title = this.plugin.colorize(this.plugin.getMessage("title-success", "&a&lREDEEMED!"));
+                        String subTitle = this.plugin.colorize(this.plugin.getMessage("subtitle-success", "&eEnjoy your rewards!"));
+                        try {
+                            player.sendTitle(title, subTitle, 10, 50, 20);
+                        }
+                        catch (Exception exception) {}
                         break;
-                    case CODE_NOT_FOUND:
-                        player.sendMessage(prefix + plugin.colorize(plugin.getMessage("code-not-found", "&cThe redeem code you entered is invalid.")));
+                    }
+                    case COOLDOWN_ACTIVE: {
+                        player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("cooldown-active", "&cPlease wait a few seconds before redeeming another code!")));
+                        this.playFailSound(player, soundsEnabled);
                         break;
-                    case CODE_EXPIRED:
-                        player.sendMessage(prefix + plugin.colorize(plugin.getMessage("code-expired", "&cThis redeem code has expired.")));
+                    }
+                    case IP_LIMIT_REACHED: {
+                        player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("ip-limit-reached", "&cThe maximum redemptions for your IP address has been reached.")));
+                        this.playFailSound(player, soundsEnabled);
                         break;
-                    case GLOBAL_LIMIT_REACHED:
-                        player.sendMessage(prefix + plugin.colorize(plugin.getMessage("global-limit-reached", "&cThis redeem code has reached its maximum global uses limit.")));
+                    }
+                    case CODE_NOT_FOUND: {
+                        player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("code-not-found", "&cThe redeem code you entered is invalid.")));
+                        this.playFailSound(player, soundsEnabled);
                         break;
-                    case PLAYER_LIMIT_REACHED:
-                        player.sendMessage(prefix + plugin.colorize(plugin.getMessage("player-limit-reached", "&cYou have already redeemed this code the maximum number of times allowed.")));
+                    }
+                    case CODE_EXPIRED: {
+                        player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("code-expired", "&cThis redeem code has expired.")));
+                        this.playFailSound(player, soundsEnabled);
                         break;
-                    case NO_PERMISSION:
-                        player.sendMessage(prefix + plugin.colorize(plugin.getMessage("no-permission", "&cYou do not have permission to claim this code.")));
+                    }
+                    case GLOBAL_LIMIT_REACHED: {
+                        player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("global-limit-reached", "&cThis redeem code has reached its maximum global uses limit.")));
+                        this.playFailSound(player, soundsEnabled);
                         break;
-                    case DATABASE_ERROR:
-                        player.sendMessage(prefix + plugin.colorize(plugin.getMessage("database-error", "&cAn error occurred while communicating with the database.")));
+                    }
+                    case PLAYER_LIMIT_REACHED: {
+                        player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("player-limit-reached", "&cYou have already redeemed this code the maximum number of times allowed.")));
+                        this.playFailSound(player, soundsEnabled);
                         break;
+                    }
+                    case NO_PERMISSION: {
+                        player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("no-permission", "&cYou do not have permission to claim this code.")));
+                        this.playFailSound(player, soundsEnabled);
+                        break;
+                    }
+                    case DATABASE_ERROR: {
+                        player.sendMessage(prefix + this.plugin.colorize(this.plugin.getMessage("database-error", "&cAn error occurred while communicating with the database.")));
+                        this.playFailSound(player, soundsEnabled);
+                    }
                 }
             });
         });
     }
+
+    private void playFailSound(Player player, boolean enabled) {
+        if (!enabled) {
+            return;
+        }
+        String soundName = this.plugin.getConfigString("sounds.failure", "ENTITY_VILLAGER_NO");
+        try {
+            player.playSound(player.getLocation(), Sound.valueOf((String)soundName), 1.0f, 1.0f);
+        }
+        catch (Exception exception) {
+            // empty catch block
+        }
+    }
 }
+

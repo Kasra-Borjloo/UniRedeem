@@ -1,5 +1,5 @@
 name: UniRedeem
-version: 1.0.1-SNAPSHOT
+version: ${project.version}
 main: com.uniredeem.bukkit.BukkitUniRedeem
 api-version: 1.13
 description: Universal Minecraft Redeem Code Plugin.
